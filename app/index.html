@@ -216,6 +216,14 @@
 
 </div>
 
-<script type="module" src="./js/app.js"></script>
+<script type="module">
+    import { protegerPagina } from "./js/auth.js";
+
+      const usuario = await protegerPagina();
+
+        if (usuario) {
+            await import("./js/app.js");
+              }
+              </script>
 </body>
 </html>
