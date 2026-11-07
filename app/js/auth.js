@@ -216,11 +216,21 @@ export async function sair() {
 
 // USUÁRIO ATUAL
 export async function usuarioAtual() {
-  const { data, error } = await supabase.auth.getUser();
+    const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
 
-  if (error) throw error;
+          if (sessionError) throw sessionError;
 
-  return data.user;
+            if (!sessionData.session) {
+                return null;
+                  }
+
+                    const { data, error } = await supabase.auth.getUser();
+
+                      if (error) throw error;
+
+                        return data.user;
+                        }
 }
 
 // PERFIL ATUAL
