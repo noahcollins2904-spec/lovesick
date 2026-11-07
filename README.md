@@ -1,2 +1,0 @@
-# lovesick
-Rede social LOVESICK
