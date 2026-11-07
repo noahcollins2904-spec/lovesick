@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar perfil | LOVESICK</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="auth-page">
+
+  <main class="auth-card">
+    <a href="./index.html" class="brand">
+      LOVESICK<span>.</span>
+    </a>
+
+    <h1>Personalize seu perfil.</h1>
+    <p class="muted">Mostre à comunidade quem você é.</p>
+
+    <form id="profileForm">
+      <label for="displayName">Nome de exibição</label>
+      <input id="displayName" maxlength="40" required>
+
+      <label for="username">Nome de usuário</label>
+      <input id="username" disabled>
+
+      <label for="bio">Biografia</label>
+      <textarea id="bio" class="post-input"
+        maxlength="180" placeholder="Conte um pouco sobre você..."></textarea>
+
+      <label for="avatar">URL da foto de perfil</label>
+      <input id="avatar" type="url"
+        placeholder="https://...">
+
+      <label for="banner">URL da capa</label>
+      <input id="banner" type="url"
+        placeholder="https://...">
+
+      <button class="primary-btn" type="submit">
+        Salvar alterações
+      </button>
+    </form>
+
+    <p id="profileMessage" class="message"></p>
+
+    <a class="auth-footer" href="./index.html">
+      ← Voltar para a página inicial
+    </a>
+  </main>
+
+  <script type="module" src="./js/profile.js"></script>
+</body>
+</html>
