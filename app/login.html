@@ -2,138 +2,144 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>Entrar | LOVESICK</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body class="auth-page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="theme-color" content="#080808">
+        <title>Entrar | LOVESICK</title>
+          <link rel="stylesheet" href="./style.css">
+          </head>
+          <body class="auth-page">
 
-  <canvas id="particulas"></canvas>
+            <canvas id="particulas"></canvas>
 
-  <main class="auth-card">
-    <a class="brand" href="./index.html">LOVESICK<span>.</span></a>
+              <main class="auth-card">
+                  <a class="brand" href="./index.html">LOVESICK<span>.</span></a>
 
-    <p class="eyebrow">BEM-VINDO DE VOLTA</p>
-    <h1>Sentimos sua falta.</h1>
-    <p class="muted">Entre para continuar sua experiência.</p>
+                      <p class="eyebrow">BEM-VINDO DE VOLTA</p>
+                          <h1>Sentimos sua falta.</h1>
+                              <p class="muted">Entre para continuar sua experiência.</p>
 
-    <form id="loginForm">
-      <label for="identifier">E-mail, @usuário ou telefone</label>
-      <input
-        id="identifier"
-        name="identifier"
-        type="text"
-        placeholder="E-mail, @usuario ou telefone"
-        autocomplete="username"
-        required
-      >
+                                  <form id="loginForm">
+                                        <label for="identifier">E-mail, @usuário ou telefone</label>
+                                              <input
+                                                      id="identifier"
+                                                              name="identifier"
+                                                                      type="text"
+                                                                              placeholder="E-mail, @usuario ou telefone"
+                                                                                      autocomplete="username"
+                                                                                              required
+                                                                                                    >
 
-      <label for="password">Senha</label>
-      <input
-        id="password"
-        name="password"
-        type="password"
-        placeholder="Sua senha"
-        autocomplete="current-password"
-        required
-      >
+                                                                                                          <label for="password">Senha</label>
+                                                                                                                <input
+                                                                                                                        id="password"
+                                                                                                                                name="password"
+                                                                                                                                        type="password"
+                                                                                                                                                placeholder="Sua senha"
+                                                                                                                                                        autocomplete="current-password"
+                                                                                                                                                                required
+                                                                                                                                                                      >
 
-      <button class="primary-btn" type="submit">
-        Entrar na LOVESICK →
-      </button>
-    </form>
+                                                                                                                                                                            <div class="forgot-password-container">
+                                                                                                                                                                                    <a href="./recuperar-senha.html" class="forgot-password">
+                                                                                                                                                                                              Esqueci minha senha
+                                                                                                                                                                                                      </a>
+                                                                                                                                                                                                            </div>
 
-    <div class="separator">OU CONTINUE COM</div>
+                                                                                                                                                                                                                  <button class="primary-btn" type="submit">
+                                                                                                                                                                                                                          Entrar na LOVESICK →
+                                                                                                                                                                                                                                </button>
+                                                                                                                                                                                                                                    </form>
 
-    <div class="social-buttons">
-      <button id="googleLogin" class="secondary-btn" type="button">
-        Google
-      </button>
+                                                                                                                                                                                                                                        <div class="separator">OU CONTINUE COM</div>
 
-      <button id="githubLogin" class="secondary-btn" type="button">
-        GitHub
-      </button>
-    </div>
+                                                                                                                                                                                                                                            <div class="social-buttons">
+                                                                                                                                                                                                                                                  <button id="googleLogin" class="secondary-btn" type="button">
+                                                                                                                                                                                                                                                          Google
+                                                                                                                                                                                                                                                                </button>
 
-    <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+                                                                                                                                                                                                                                                                      <button id="githubLogin" class="secondary-btn" type="button">
+                                                                                                                                                                                                                                                                              GitHub
+                                                                                                                                                                                                                                                                                    </button>
+                                                                                                                                                                                                                                                                                        </div>
 
-    <p class="auth-footer">
-      Ainda não possui uma conta?
-      <a href="./cadastro.html">Criar conta</a>
-    </p>
-  </main>
+                                                                                                                                                                                                                                                                                            <p id="authMessage" class="message" role="status" aria-live="polite"></p>
 
-  <script type="module">
-    import { entrar, loginSocial } from "./js/auth.js";
+                                                                                                                                                                                                                                                                                                <p class="auth-footer">
+                                                                                                                                                                                                                                                                                                      Ainda não possui uma conta?
+                                                                                                                                                                                                                                                                                                            <a href="./cadastro.html">Criar conta</a>
+                                                                                                                                                                                                                                                                                                                </p>
+                                                                                                                                                                                                                                                                                                                  </main>
 
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("authMessage");
-    const submitButton = form.querySelector('button[type="submit"]');
+                                                                                                                                                                                                                                                                                                                    <script type="module">
+                                                                                                                                                                                                                                                                                                                        import { entrar, loginSocial } from "./js/auth.js";
 
-    function showMessage(text, type = "error") {
-      message.textContent = text;
-      message.className = "message " + type;
-    }
+                                                                                                                                                                                                                                                                                                                            const form = document.getElementById("loginForm");
+                                                                                                                                                                                                                                                                                                                                const message = document.getElementById("authMessage");
+                                                                                                                                                                                                                                                                                                                                    const submitButton = form.querySelector('button[type="submit"]');
 
-    function setLoading(loading) {
-      submitButton.disabled = loading;
-      submitButton.textContent = loading
-        ? "Entrando..."
-        : "Entrar na LOVESICK →";
-    }
+                                                                                                                                                                                                                                                                                                                                        function showMessage(text, type = "error") {
+                                                                                                                                                                                                                                                                                                                                              message.textContent = text;
+                                                                                                                                                                                                                                                                                                                                                    message.className = "message " + type;
+                                                                                                                                                                                                                                                                                                                                                        }
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+                                                                                                                                                                                                                                                                                                                                                            function setLoading(loading) {
+                                                                                                                                                                                                                                                                                                                                                                  submitButton.disabled = loading;
+                                                                                                                                                                                                                                                                                                                                                                        submitButton.textContent = loading
+                                                                                                                                                                                                                                                                                                                                                                                ? "Entrando..."
+                                                                                                                                                                                                                                                                                                                                                                                        : "Entrar na LOVESICK →";
+                                                                                                                                                                                                                                                                                                                                                                                            }
 
-      const identifier = document
-        .getElementById("identifier")
-        .value.trim();
+                                                                                                                                                                                                                                                                                                                                                                                                form.addEventListener("submit", async (event) => {
+                                                                                                                                                                                                                                                                                                                                                                                                      event.preventDefault();
 
-      const password = document
-        .getElementById("password")
-        .value;
+                                                                                                                                                                                                                                                                                                                                                                                                            const identifier = document
+                                                                                                                                                                                                                                                                                                                                                                                                                    .getElementById("identifier")
+                                                                                                                                                                                                                                                                                                                                                                                                                            .value.trim();
 
-      if (!identifier || !password) {
-        showMessage("Preencha sua identificação e sua senha.");
-        return;
-      }
+                                                                                                                                                                                                                                                                                                                                                                                                                                  const password = document
+                                                                                                                                                                                                                                                                                                                                                                                                                                          .getElementById("password")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                  .value;
 
-      setLoading(true);
-      showMessage("");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        if (!identifier || !password) {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                showMessage("Preencha sua identificação e sua senha.");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        return;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                              }
 
-      try {
-        await entrar(identifier, password);
-        location.replace("./index.html");
-      } catch (error) {
-        showMessage(error.message || "Não foi possível entrar.");
-        setLoading(false);
-      }
-    });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    setLoading(true);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          showMessage("");
 
-    async function socialLogin(provider, button) {
-      button.disabled = true;
-      showMessage("");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                try {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        await entrar(identifier, password);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                location.replace("./index.html");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      } catch (error) {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              showMessage(error.message || "Não foi possível entrar.");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      setLoading(false);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                });
 
-      try {
-        await loginSocial(provider);
-      } catch (error) {
-        showMessage(error.message || "Falha ao iniciar login social.");
-        button.disabled = false;
-      }
-    }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    async function socialLogin(provider, button) {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          button.disabled = true;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                showMessage("");
 
-    document.getElementById("googleLogin")
-      .addEventListener("click", (event) => {
-        socialLogin("google", event.currentTarget);
-      });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      try {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              await loginSocial(provider);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    } catch (error) {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            showMessage(error.message || "Falha ao iniciar login social.");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    button.disabled = false;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              }
 
-    document.getElementById("githubLogin")
-      .addEventListener("click", (event) => {
-        socialLogin("github", event.currentTarget);
-      });
-  </script>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  document.getElementById("googleLogin")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        .addEventListener("click", (event) => {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                socialLogin("google", event.currentTarget);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      });
 
-  <script src="./js/particles.js"></script>
-</body>
-</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          document.getElementById("githubLogin")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                .addEventListener("click", (event) => {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        socialLogin("github", event.currentTarget);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              });
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <script src="./js/particles.js"></script>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </html>
