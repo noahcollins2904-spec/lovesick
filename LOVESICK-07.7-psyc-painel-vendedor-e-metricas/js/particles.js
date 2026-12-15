@@ -89,7 +89,7 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
 
-      ctx.fillStyle = `rgba(255,255,255,${p.opacity})`;
+      ctx.fillStyle = `rgba(239,38,52,${p.opacity})`;
       ctx.fill();
     });
 
@@ -108,7 +108,7 @@
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(220,220,220,${opacity})`;
+          ctx.strokeStyle = `rgba(217,30,42,${opacity})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }

@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>Chat — LOVESICK</title><link rel="icon" href="assets/lovesick.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"></head><body class="module-page chat-page"><main class="chat-app" id="chatApp">
+  <aside class="chat-inbox" id="chatInbox">
+    <header class="chat-inbox-head"><a class="chat-back-market" href="index.html">← MARKETPLACE</a><div class="chat-title-row"><div><p class="eyebrow">CENTRAL DE NEGOCIAÇÕES</p><h1>Mensagens</h1></div><a class="chat-new-link" href="index.html#explorar" aria-label="Explorar anúncios">⌕</a></div>
+      <label class="chat-search"><span>⌕</span><input id="chatSearch" placeholder="Buscar conversas ou anúncios..." autocomplete="off"></label>
+      <div class="chat-filters" role="group" aria-label="Filtrar conversas"><button class="chat-filter active" data-filter="todas">Todas</button><button class="chat-filter" data-filter="vendendo">Vendendo</button><button class="chat-filter" data-filter="comprando">Comprando</button></div>
+    </header>
+    <div id="conversationList" class="chat-conversation-list" aria-live="polite"></div>
+    <p class="chat-demo-note">Prévia demonstrativa. Conversas reais serão sincronizadas após a conexão com o Supabase.</p>
+  </aside>
+  <section class="chat-conversation" id="chatConversation" aria-label="Conversa">
+    <header class="chat-conversation-head"><button id="chatBack" class="chat-back-button" type="button" aria-label="Voltar às conversas">←</button><span id="threadAvatar" class="conversation-avatar">LS</span><div class="chat-contact"><strong id="threadTitle">Selecione uma conversa</strong><small id="threadSubtitle">Suas negociações aparecerão aqui.</small><span class="chat-contact-status">● Ambiente LOVESICK</span></div><button class="chat-more" type="button" aria-label="Mais opções" title="Mais opções">···</button></header>
+    <div id="threadBody" class="chat-thread-body"><div class="chat-welcome"><span class="chat-welcome-icon">✉</span><h2>Suas conversas, em um só lugar.</h2><p>Selecione uma conversa para acompanhar o anúncio e falar com o vendedor.</p></div></div>
+    <div class="chat-safety">♡ <span>Negocie com segurança. Não compartilhe senhas ou códigos de confirmação.</span></div>
+    <form id="chatForm" class="chat-compose"><button type="button" class="chat-attach" aria-label="Sugestões de mensagem" title="Use as respostas rápidas acima">＋</button><input id="chatMessage" class="module-input" placeholder="Escreva sua mensagem..." autocomplete="off" maxlength="2000" disabled><button class="chat-send" id="chatSend" disabled aria-label="Enviar mensagem">➤</button></form>
+  </section>
+</main>
+<script src="js/data.js"></script><script type="module" src="js/modules.js"></script></body></html>

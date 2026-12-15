@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808">
+<title>Criar anúncio — LOVESICK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="publish-page">
+<header class="publish-top"><a class="publish-back" href="conta.html">← MINHA CONTA</a><a class="publish-brand" href="index.html">LOVE<span>SICK</span><small>MARKETPLACE</small></a><span class="publish-secure">ÁREA DE PUBLICAÇÃO</span></header>
+<main class="publish-wrap">
+  <div class="publish-heading"><p class="eyebrow">VENDA · OFEREÇA · DIVULGUE</p><h1>SEU ANÚNCIO.<br><em>SUAS REGRAS.</em></h1><p>Apresente seu produto ou serviço com informações claras. Você poderá salvar como rascunho antes de publicar.</p></div>
+  <div class="publish-layout">
+    <form id="listingForm" class="publish-form" novalidate>
+      <section class="publish-section"><div class="publish-section-title"><span>01</span><div><h2>O que você vai anunciar?</h2><p>Escolha o formato para adaptar os campos.</p></div></div>
+        <label class="publish-label" for="listingType">Tipo de publicação</label><select id="listingType" name="listing_type" required><option value="produto">Produto físico ou digital</option><option value="servico">Serviço</option><option value="grupo">Grupo / comunidade</option><option value="divulgacao">Divulgação comercial</option><option value="esim">Número / eSIM</option></select>
+        <div class="publish-grid"><div class="publish-field full"><label for="listingTitle">Título do anúncio *</label><input id="listingTitle" name="title" maxlength="140" minlength="3" placeholder="Ex.: iPhone 13 128 GB — muito conservado" required><small>Use um título objetivo. <span id="titleCount">0 / 140</span></small></div>
+        <div class="publish-field full"><label for="listingDescription">Descrição *</label><textarea id="listingDescription" name="description" rows="6" maxlength="5000" placeholder="Descreva detalhes, características, condições, o que está incluso e informações importantes..." required></textarea><small id="descriptionCount">0 / 5000</small></div></div>
+      </section>
+      <section class="publish-section"><div class="publish-section-title"><span>02</span><div><h2>Fotos e apresentação</h2><p>Adicione até seis imagens. A primeira selecionada será usada como capa do anúncio.</p></div></div>
+        <label class="upload-zone" for="listingImages"><span class="upload-plus">＋</span><strong>Adicionar imagens</strong><small>JPG, PNG ou WEBP · até 5 MB cada · máximo de 6 imagens. A primeira será a capa.</small><input id="listingImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><p id="imageSelectionStatus" class="image-selection-status" aria-live="polite">Nenhuma imagem selecionada. A primeira imagem será a capa.</p><div id="imagePreview" class="publish-image-preview" aria-live="polite"></div>
+      </section>
+      <section class="publish-section"><div class="publish-section-title"><span>03</span><div><h2>Preço e condições</h2><p>Defina o valor e informe onde a oferta está disponível.</p></div></div>
+        <div class="publish-grid"><div class="publish-field" id="priceField"><label for="listingPrice">Preço (R$)</label><input id="listingPrice" name="price" type="number" min="0" step="0.01" placeholder="0,00"><small>Use 0 para oferta gratuita ou deixe em branco se combinar o valor.</small></div>
+        <div class="publish-field" id="conditionField"><label for="listingCondition">Condição</label><select id="listingCondition" name="condition"><option value="">Selecione</option><option value="Novo">Novo</option><option value="Usado — excelente">Usado — excelente</option><option value="Usado — bom">Usado — bom</option><option value="Usado — marcas de uso">Usado — marcas de uso</option><option value="Digital">Digital</option></select></div>
+        <div class="publish-field"><label for="listingCity">Cidade</label><input id="listingCity" name="city" maxlength="80" placeholder="Ex.: Manaus"></div><div class="publish-field"><label for="listingState">Estado (UF)</label><input id="listingState" name="state" maxlength="2" placeholder="AM" autocapitalize="characters"></div>
+        <div class="publish-field full" id="actionUrlField"><label for="listingActionUrl">Link externo (opcional)</label><input id="listingActionUrl" name="action_url" type="url" maxlength="500" placeholder="https://..."><small>Para grupo, portfólio, catálogo ou página comercial. Confira se o link é seguro.</small></div></div>
+      </section>
+      <div id="publishMessage" class="publish-message" role="status" aria-live="polite"></div>
+      <div class="publish-submit-row"><button class="button button-black" id="saveDraft" type="button">SALVAR RASCUNHO</button><button class="button button-red" id="publishListing" type="submit">PUBLICAR ANÚNCIO <span>↗</span></button></div>
+      <p class="publish-legal">Ao publicar, você confirma que tem direito de oferecer o item ou serviço e que as informações são verdadeiras. A LOVESICK não processa pagamentos nesta versão.</p>
+    </form>
+    <aside class="publish-aside"><div class="publish-preview-card"><div class="publish-preview-heading"><div><p class="eyebrow">PRÉVIA DO ANÚNCIO</p><h2>Como vai aparecer</h2></div><span class="preview-live">ATUALIZAÇÃO AO VIVO</span></div><div id="previewImage" class="publish-preview-image"><img src="assets/placeholder.svg" alt="Prévia do anúncio"></div><div class="publish-preview-copy"><span id="previewType">PRODUTO</span><h3 id="previewTitle">Seu título aparecerá aqui</h3><strong id="previewPrice">Preço a combinar</strong><p id="previewDescription">A descrição do seu anúncio será exibida nesta área.</p><small id="previewLocation">Localização não informada</small></div></div><div class="publish-tip"><strong>ANÚNCIO DE QUALIDADE</strong><p>Use fotos nítidas, informe defeitos e condições com transparência e responda às mensagens dos interessados.</p></div></aside>
+  </div>
+</main>
+<script type="module" src="js/publish-session.js"></script>
+</body></html>

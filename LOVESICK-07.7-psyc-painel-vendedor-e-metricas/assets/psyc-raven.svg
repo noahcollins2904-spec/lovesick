@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-labelledby="title">
+<title id="title">Corvo PSYC</title>
+<path fill="#090909" d="M18 137c25-8 41-23 52-45 8-16 24-28 45-33-5-12-3-25 8-37 2 17 11 26 25 29 20 4 35 18 40 38 4 15 17 23 34 24-13 12-29 17-49 14-11 19-27 31-49 36 9-13 12-25 8-37-17 15-36 23-59 23 11-9 18-19 21-31-19 14-43 21-76 19Z"/>
+<path fill="#d91e2a" d="M155 80c17 5 31 3 43-5-4 15-14 25-31 29l-12-24Z"/>
+<path fill="#090909" d="m183 91 48 12-47 8-12-9 11-11Z"/>
+<circle cx="162" cy="70" r="3.5" fill="#f4f1ea"/>
+<path fill="none" stroke="#090909" stroke-width="5" stroke-linecap="round" d="M25 158c24 9 52 11 80 5"/>
+</svg>

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Editar perfil | LOVESICK</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/auth.css"><link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="auth-page">
+<body class="auth-page profile-edit-page">
 
   <main class="auth-card">
-    <a href="./index.html" class="brand">
-      LOVESICK<span>.</span>
-    </a>
+    <a href="./index.html" class="auth-brand">LOVE<span>SICK</span><small>MARKETPLACE</small></a>
+    <p class="eyebrow">SUA IDENTIDADE NA PLATAFORMA</p>
+    <div class="profile-preview" id="profilePreview"><span class="profile-preview-avatar">LS</span><div><strong id="previewName">Seu nome</strong><small id="previewHandle">@seuusuario</small></div></div>
 
     <h1>Personalize seu perfil.</h1>
     <p class="muted">Mostre à comunidade quem você é.</p>
@@ -22,10 +22,17 @@
 
       <label for="username">Nome de usuário</label>
       <input id="username" disabled>
+      <p class="field-help">O identificador é único e não pode ser alterado nesta etapa.</p>
+
+      <label for="location">Localização</label>
+      <input id="location" maxlength="80" placeholder="Cidade, Estado">
 
       <label for="bio">Biografia</label>
-      <textarea id="bio" class="post-input"
+      <textarea id="bio" class="profile-bio-input"
         maxlength="180" placeholder="Conte um pouco sobre você..."></textarea>
+
+      <label for="website">Site ou portfólio</label>
+      <input id="website" type="url" placeholder="https://...">
 
       <label for="avatar">URL da foto de perfil</label>
       <input id="avatar" type="url"
@@ -38,6 +45,7 @@
       <button class="primary-btn" type="submit">
         Salvar alterações
       </button>
+    <p class="field-help">Dica: use uma foto clara, uma biografia objetiva e links que ajudem outras pessoas a conhecer seu trabalho.</p>
     </form>
 
     <p id="profileMessage" class="message"></p>

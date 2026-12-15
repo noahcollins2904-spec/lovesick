@@ -2,6 +2,7 @@
 import { supabase } from "./supabase.js";
 
 const INDEX_URL = "./index.html";
+const AUTH_CALLBACK_URL = "./auth-callback.html";
 const LOGIN_URL = "./login.html";
 
 function normalizeUsername(value) {
@@ -21,7 +22,7 @@ function normalizeUsername(value) {
         }
 
         function getRedirectURL() {
-          return new URL(INDEX_URL, window.location.href).href;
+          return new URL(AUTH_CALLBACK_URL, window.location.href).href;
           }
 
           // CADASTRO COM E-MAIL
@@ -251,3 +252,10 @@ function normalizeUsername(value) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               return user;
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               }
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+// Reenvia o e-mail de confirmação para uma conta ainda não validada.
+export async function reenviarConfirmacao(email) {
+  const value = String(email || "").trim().toLowerCase();
+  if (!isEmail(value)) throw new Error("Informe um e-mail válido.");
+  const { error } = await supabase.auth.resend({ type: "signup", email: value, options: { emailRedirectTo: new URL(AUTH_CALLBACK_URL, window.location.href).href } });
+  if (error) throw error;
+}

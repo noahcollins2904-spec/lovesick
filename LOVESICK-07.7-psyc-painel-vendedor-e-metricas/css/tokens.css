@@ -1,0 +1,16 @@
+/* LOVESICK — tokens de identidade */
+:root{
+ --ls-white:#F4F1EA;
+ --ls-paper:#E8E3D8;
+ --ls-black:#080808;
+ --ls-ink-soft:#2A2A2C;
+ --ls-red:#D91E2A;
+ --ls-red-deep:#8E1019;
+ --ls-gray:#8C8A85;
+ --ls-line:rgba(8,8,8,.18);
+ --font-display:"Barlow Condensed",Impact,sans-serif;
+ --font-body:"DM Sans",Arial,sans-serif;
+ --font-mono:"DM Mono",monospace;
+ --page:min(1380px,calc(100% - 64px));
+ --radius:3px;
+}
