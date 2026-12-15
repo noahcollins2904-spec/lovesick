@@ -327,3 +327,4 @@ LOVESICK 07.7 — CENTRAL DO VENDEDOR
 - Gráfico de novos anúncios nos últimos 7 dias; sincronização Realtime quando habilitada no Supabase.
 - Visualizações de página não são exibidas porque ainda não existe instrumentação confiável de page views.
 - Aplicar M006_seller_dashboard_realtime.sql após M002 e M003. A conversa entre comprador e vendedor depende de M003.
+sla
