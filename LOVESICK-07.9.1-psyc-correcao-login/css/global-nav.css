@@ -1,0 +1,6 @@
+
+/* Navegação global LOVESICK 07.8 */
+.ls-global-nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:11px clamp(14px,3vw,34px);background:rgba(10,10,11,.96);border-bottom:1px solid #332d31;backdrop-filter:blur(14px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ls-global-nav::-webkit-scrollbar{display:none}.ls-global-brand{color:#fff;text-decoration:none;font:900 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;margin-right:auto}.ls-global-brand span{color:#e3212d}.ls-global-nav a:not(.ls-global-brand){color:#c9c2c4;text-decoration:none;font:700 10px 'DM Mono',monospace;letter-spacing:.04em;padding:8px 9px;border-radius:4px}.ls-global-nav a[aria-current=page],.ls-global-nav a:hover{color:#fff;background:#32171c}
+.chat-page .ls-global-nav{position:fixed;left:0;right:0;height:48px}.chat-page .chat-app{height:calc(100dvh - 48px);margin-top:48px}.chat-page{height:auto!important;min-height:100dvh!important;overflow:hidden}
+@media(max-width:760px){.ls-global-nav{gap:4px;padding:9px 10px}.ls-global-brand{font-size:18px}.ls-global-nav a:not(.ls-global-brand){font-size:9px;padding:8px 7px}.chat-page .chat-app{height:calc(100dvh - 48px - env(safe-area-inset-bottom))}}

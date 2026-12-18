@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /painel-admin.html
+Disallow: /painel-vendedor.html
+Disallow: /conta.html
+Disallow: /mensagens.html
+Disallow: /pedidos.html
+Disallow: /configuracoes.html
+Disallow: /notificacoes.html
+Disallow: /auth-callback.html
+Disallow: /redefinir-senha.html
