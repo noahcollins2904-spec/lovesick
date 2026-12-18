@@ -62,21 +62,14 @@ function normalizeUsername(value) {
 
                                                                                 // Verificação inicial de disponibilidade.
                                                                                   // A restrição UNIQUE no banco continua sendo a proteção definitiva.
-                                                                                    const { data: existing, error: checkError } = await supabase
-                                                                                        .from("profiles")
-                                                                                            .select("id")
-                                                                                                .eq("username", username)
-                                                                                                    .maybeSingle();
-
-                                                                                                      if (checkError) {
-                                                                                                          throw new Error(
-                                                                                                                "Não foi possível verificar o nome de usuário. Tente novamente."
-                                                                                                                    );
-                                                                                                                      }
-
-                                                                                                                        if (existing) {
-                                                                                                                            throw new Error("Este nome de usuário já está em uso.");
-                                                                                                                              }
+                                                                                    const { data: available, error: checkError } = await supabase.rpc("username_available", { p_username: username });
+if (checkError) {
+// Função M007 ainda não criada ou sem permissão: o cadastro segue e a
+// restrição UNIQUE do banco continua sendo a proteção definitiva.
+console.warn("[LOVESICK] verificação de usuário indisponível:", checkError.code, checkError.message);
+} else if (available === false) {
+throw new Error("Este nome de usuário já está em uso.");
+}
 
                                                                                                                                 const { data, error } = await supabase.auth.signUp({
                                                                                                                                     email,
@@ -94,8 +87,10 @@ function normalizeUsername(value) {
                                                                                                                                                                                           if (error.message.toLowerCase().includes("already registered")) {
                                                                                                                                                                                                 throw new Error("Este e-mail já possui uma conta.");
                                                                                                                                                                                                     }
-
-                                                                                                                                                                                                        throw error;
+if (/database error saving new user/i.test(error.message || "")) {
+throw new Error("Não foi possível criar a conta. O nome de usuário pode já estar em uso; tente outro.");
+}
+throw error;
                                                                                                                                                                                                           }
 
                                                                                                                                                                                                             return data;

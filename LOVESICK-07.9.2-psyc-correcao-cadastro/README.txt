@@ -351,3 +351,9 @@ LOVESICK 07.9.1 — CORREÇÃO DE LOGIN
 - auth.js: mensagens distintas para senha incorreta, e-mail não confirmado e função não publicada.
 - supabase.js: getUser() sem sessão devolve user = null em vez de lançar "Auth session missing!".
 - Login por e-mail não depende da função. Nada foi testado contra o Supabase real nesta alteração.
+
+
+LOVESICK 07.9.2 — CORREÇÃO DO CADASTRO
+- A checagem de @usuário lia public.profiles como visitante, mas a política "Perfis visíveis" é só para usuários logados. Agora usa a função public.username_available() (database/migrations/M007_username_available.sql), que devolve apenas verdadeiro/falso.
+- Se a M007 ainda não foi aplicada, o cadastro segue e a restrição UNIQUE do banco protege; erro de trigger é traduzido para "usuário pode já estar em uso".
+- Não testado contra o Supabase real.
